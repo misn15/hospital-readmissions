@@ -1,0 +1,58 @@
+version: 1
+
+models:
+  - name: stg_readmissions
+    description: Cleaned hospital readmissions data from the CMS raw dataset.
+
+    columns:
+      - name: facility_id
+        description: CMS facility identifier.
+        tests:
+          - not_null
+
+      - name: facility_name
+        description: Name of the hospital.
+        tests:
+          - not_null
+
+      - name: state
+        description: State where the hospital is located.
+        tests:
+          - not_null
+
+      - name: measure_name
+        description: Name of the readmission measure.
+        tests:
+          - not_null
+
+      - name: number_of_discharges
+        description: Number of discharges for the measure.
+
+      - name: number_of_readmissions
+        description: Number of readmissions for the measure.
+        tests:
+          - positive_values
+
+      - name: excess_readmission_ratio
+        description: Ratio of observed to expected readmissions.
+
+      - name: predicted_readmission_rate
+        description: Predicted readmission rate for the measure.
+
+      - name: expected_readmission_rate
+        description: Expected readmission rate for the measure.
+
+      - name: start_date
+        description: Start date of the reporting period.
+        tests:
+          - not_null
+
+      - name: end_date
+        description: End date of the reporting period.
+        tests:
+          - not_null
+
+      - name: footnote
+        description: Additional information or notes related to the measure.
+
+      

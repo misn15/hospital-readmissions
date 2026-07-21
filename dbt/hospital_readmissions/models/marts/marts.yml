@@ -1,0 +1,86 @@
+version: 1
+
+models: 
+
+  - name: dim_measure
+    description: Dimension table for types of measures.
+
+    columns:
+      - name: measure_name
+        description: Name of the readmission measure. 
+
+  - name: dim_hospital
+    description: Dimension table for hospitals.
+
+    columns:
+      - name: facility_id
+        description: CMS facility identifier.
+
+      - name: facility_name
+        description: Name of the hospital.
+
+      - name: state
+        description: State where the hospital is located.
+
+  - name: dim_date
+    description: Dimension table for dates.
+
+    columns:
+      - name: start_date
+        description: Start date of the reporting period.
+
+      - name: end_date
+        description: End date of the reporting period.
+
+  - name: fct_readmissions
+    description: Fact table for hospital readmissions.
+
+    columns:
+      - name: facility_id
+        description: CMS facility identifier.
+        tests:
+          - relationships:
+              to: ref('dim_hospital')
+              field: facility_id
+
+      - name: measure_name
+        description: Name of the readmission measure.
+        tests:
+          - relationships:
+              to: ref('dim_measure')
+              field: measure_name
+
+      - name: start_date
+        description: Start date of the reporting period.
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: start_date
+
+      - name: number_of_discharges
+        description: Number of discharges for the measure.
+        tests:
+          - positive_values
+
+      - name: footnote
+        description: Additional information or notes related to the measure.
+
+      - name: excess_readmission_ratio
+        description: Ratio of observed to expected readmissions.
+        tests:
+          - positive_values
+
+      - name: predicted_readmission_rate
+        description: Predicted readmission rate for the measure.
+        tests:
+          - positive_values
+
+      - name: expected_readmission_rate
+        description: Expected readmission rate for the measure.
+        tests:
+          - positive_values
+
+      - name: number_of_readmissions
+        description: Number of readmissions for the measure.
+        tests:
+          - positive_values

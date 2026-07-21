@@ -1,4 +1,47 @@
 # IDE/OS files
 .DS_Store
+**/.DS_Store
 .vscode/
 .idea/
+.env
+.venv/
+
+# Ignore anything in any directory called target
+target/
+dbt_packages/
+dbt_internal_packages/
+# Ignore only the top-level datasets directory
+/datasets
+# Ignore antlr directories
+.antlr
+*.jar
+dist/
+
+.github/workflows/.secrets
+
+# dbt artifacts
+.user.yml
+dbt.log
+query_log.sql
+log_output/
+logs/
+.log
+
+scratch/
+
+# pre-compiled libraries (e.g. ADBC/ODBC drivers)
+*.so
+*.dylib
+*.dll
+
+# vim
+*.swp
+
+# jetbrains
+.idea/
+
+#redis
+dump.rdb
+
+# Python tmp files
+__pycache__
