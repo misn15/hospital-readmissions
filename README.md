@@ -9,4 +9,8 @@ Analyze hospital readmission trends
 - PostgreSQL
 - dbt
 - Python
+- Tableau
+
+![Uploading Healthcare Readmissions Tableau Dashboard.png…]()
+
 
